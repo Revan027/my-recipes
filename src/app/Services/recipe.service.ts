@@ -37,7 +37,7 @@ export class RecipeService {
             await this.storageService.getDb().beginTransaction();
 
             let sql = `
-                INSERT INT ${tableName.recipe} (title, srcPicture, typeID) 
+                INSERT INTO ${tableName.recipe} (title, srcPicture, typeID) 
                 VALUES (?, ?, ?)`;
 
             let result = await this.storageService.getDb().run(sql, [recipe.title, recipe.srcPicture, recipe.typeID], false);

@@ -58,49 +58,51 @@
         }
     </button>
 
-    <form #form [formGroup]="menusFormGroup" novalidate>
-        <div class="menus mt-3" formArrayName="menus">
-            @for(menusControl of formArrayMenus.controls; track menusControl; let j = $index){
-                <div [formGroupName]="j" class="mb-3">
-                    <input type="hidden" formControlName="year">
-                    <input type="hidden" formControlName="dateWeek">
+    @if(isEditable()){
+        <form #form [formGroup]="menusFormGroup" novalidate>
+            <div class="menus mt-3" formArrayName="menus">
+                @for(menusControl of formArrayMenus.controls; track menusControl; let j = $index){
+                    <div [formGroupName]="j" class="mb-3">
+                        <input type="hidden" formControlName="year">
+                        <input type="hidden" formControlName="dateWeek">
 
-                    <div class="kicker--8a8073 text-center"> 
-                        {{menusControl.get('year')?.value}}
-                    </div>
+                        <div class="kicker--8a8073 text-center"> 
+                            {{menusControl.get('year')?.value}}
+                        </div>
 
-                    <div class="kicker--8a8073 text-center"> 
-                       Semaine {{menusControl.get('dateWeek')?.value}}
-                    </div>
+                        <div class="kicker--8a8073 text-center"> 
+                        Semaine {{menusControl.get('dateWeek')?.value}}
+                        </div>
 
-                    <div class="menus mt-3" formArrayName="menuDay">
-                        @for(menuDayControl of getFormArrayMenuDay(j).controls; track menuDayControl; let i = $index){
-                            <div class="menus-line" [formGroupName]="i">
-                                <div class="menus-meta pb-1 mt-1">
-                                    <div class="menus-day kicker">
-                                        {{menuDayControl.get('day')?.value}} 
-                                    </div>
+                        <div class="menus mt-3" formArrayName="menuDay">
+                            @for(menuDayControl of getFormArrayMenuDay(j).controls; track menuDayControl; let i = $index){
+                                <div class="menus-line" [formGroupName]="i">
+                                    <div class="menus-meta pb-1 mt-1">
+                                        <div class="menus-day kicker">
+                                            {{menuDayControl.get('day')?.value}} 
+                                        </div>
 
-                                    <div class="menus-recipeName card-title">
-                                        <textarea class="empty empty--dashed" rows="2" placeholder="" formControlName="recipeName"></textarea>
-                                    </div>
-                                </div>                          
-                            </div>       
-                        }
-                    </div>          
-                </div>                 
-            }    
-        </div>
+                                        <div class="menus-recipeName card-title">
+                                            <textarea class="empty empty--dashed" rows="2" placeholder="" formControlName="recipeName"></textarea>
+                                        </div>
+                                    </div>                          
+                                </div>       
+                            }
+                        </div>          
+                    </div>                 
+                }    
+            </div>
 
-        <button matButton="tonal" class="btn-tonal--accent mt-2" (click)="onCreateMenus(menusFormGroup.value)" [disabled]="menusFormGroup.invalid || hasLoading()">
-            Enregistrer les menus
-            @if(hasLoading()){
-                <mat-spinner class="spinner--white spinner--inline" diameter="18"></mat-spinner>
-            }
-        </button>
-    </form>
-
-        <div class="menuIdea mt-3">
+            <button matButton="tonal" class="btn-tonal--accent mt-2" (click)="onCreateMenus(menusFormGroup.value)" [disabled]="menusFormGroup.invalid || hasLoading()">
+                Enregistrer les menus
+                @if(hasLoading()){
+                    <mat-spinner class="spinner--white spinner--inline" diameter="18"></mat-spinner>
+                }
+            </button>
+        </form>
+    }
+    @else {
+<div class="menuIdea mt-3">
             @for(menuWeek of menusWeek(); track menuWeek){
                 @for(menuDay of menuWeek.menuDays; track menuDay){
                     <div class="menuIdea-line">
@@ -120,5 +122,18 @@
                     </div>
                 }    
             }    
-        </div>    
+        </div> 
+    }
+   
+
+        
+        
+    <button matFab class="btn-toggle-edition btn--fab btn-fab--accent" (click)="onToggleEditable()">
+        @if(!isEditable()){
+            <mat-icon>edit</mat-icon>
+        }
+        @else {
+            <mat-icon>description </mat-icon>
+        }
+    </button>
 </div>

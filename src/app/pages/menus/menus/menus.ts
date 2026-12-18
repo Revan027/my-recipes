@@ -27,6 +27,7 @@ export class Menus implements OnInit{
     protected groqMenuIdea = signal<GroqMenuIdea | undefined>(undefined);
     private availableBaseDays: {key: number, value: string}[] = [];
     protected availableDays = signal<string[][]>([]);
+    protected isEditable = signal<boolean>(false);
 
     protected menusWeek: Signal<MenuWeek[]>;
 
@@ -185,6 +186,10 @@ export class Menus implements OnInit{
         console.log(data)
     }
 
+    async onToggleEditable(){
+        this.setIsEditable(!this.isEditable())
+    }
+
     private getDay(dayNumber: number){
          switch (dayNumber) {
             case 1:
@@ -212,5 +217,9 @@ export class Menus implements OnInit{
 
     private setGroqMenuIdea(value: GroqMenuIdea){
         this.groqMenuIdea.set({...value})
+    }
+
+    private setIsEditable(value: boolean){
+        this.isEditable.set(value)
     }
 }

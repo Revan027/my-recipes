@@ -10,8 +10,8 @@ import { MenuDayPeriod } from '../Models/Entities/MenuDayPeriod';
 })
 export class MenuWeekService {
 
-    private _menuWeek = signal<MenuWeek>(new MenuWeek());
-    menuWeek = this._menuWeek.asReadonly();
+    private _menusWeek = signal<MenuWeek[]>([]);
+    menusWeek = this._menusWeek.asReadonly();
 
     constructor(private storageService: StorageService) {}
 
@@ -81,39 +81,43 @@ export class MenuWeekService {
         await this.storageService.getDb().run(sql, [], false);
     }
 
-    async getLast(): Promise<MenuWeek>{
-        let menuWeek = new  MenuWeek();
+    async getLast(): Promise<MenuWeek[]>{
+        let menusWeek:  MenuWeek[] = [];
+
+        let menuWeek = new MenuWeek();
 
         let sql = `
             SELECT id, year, dateWeek 
             FROM ${tableName.menuWeek} 
             ORDER BY year DESC, dateWeek DESC 
-            LIMIT 1`;
+            LIMIT 2`;
 
         let result = ((await this.storageService.getDb().query(sql)).values ?? []) as MenuWeek[];
        
-        if(result[0] == undefined)
-            return menuWeek;
+        for(let i = 0; i < result.length; i++){           
+            menuWeek = result[0];
 
-        menuWeek = result[0];
-
-        sql = `
-            SELECT id, day, menuWeekID
-            FROM ${tableName.menuDay}
-            WHERE menuWeekID = ${menuWeek.id}`;
-            
-        menuWeek.menuDays = ((await this.storageService.getDb().query(sql)).values ?? []) as MenuDay[];
-
-        for(let menuDay of menuWeek.menuDays){
             sql = `
-                SELECT menuDayID, recipeName, period
-                FROM ${tableName.menuDayPeriod}
-                WHERE menuDayID = ${menuDay.id}`;
+                SELECT id, day, menuWeekID
+                FROM ${tableName.menuDay}
+                WHERE menuWeekID = ${menuWeek.id}`;
+                
+            menuWeek.menuDays = ((await this.storageService.getDb().query(sql)).values ?? []) as MenuDay[];
 
-            menuDay.menuDayPeriods = ((await this.storageService.getDb().query(sql)).values ?? []) as MenuDayPeriod[]; 
+            for(let menuDay of menuWeek.menuDays){
+                sql = `
+                    SELECT menuDayID, recipeName, period
+                    FROM ${tableName.menuDayPeriod}
+                    WHERE menuDayID = ${menuDay.id} AND period = 2`;
+
+                menuDay.menuDayPeriods = ((await this.storageService.getDb().query(sql)).values ?? []) as MenuDayPeriod[]; 
+            }
+
+            menusWeek.push(menuWeek);
         }
 
-        return menuWeek;
+
+        return menusWeek;
     }
 
     async countQueryResult(): Promise<number> {
@@ -124,7 +128,7 @@ export class MenuWeekService {
         return result.values != undefined ? (result.values[0].countTotal as number) : 0;
     }
 
-    setMenuWeek(value: MenuWeek){
-        this._menuWeek.set({...value})
+    setMenusWeek(value: MenuWeek[]){
+        this._menusWeek.set(value)
     }
 }

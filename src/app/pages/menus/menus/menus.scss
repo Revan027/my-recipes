@@ -1,18 +1,47 @@
-.empty-menuWeek{
+.empty-menuIdea{
     text-align: center;
     border-radius: 15px;
     border: 1px var(--color-e8dfcd) dashed;
     padding: 40px;
 }
 
-.menuWeek{
-    .menuWeek-line{
-        display: flex;
-        gap: 20px;   
+.menuIdea{
+    .menuIdea-line{
         border-bottom: 1px solid var(--color-e8dfcd);
 
-        .menuWeek-day{
-            align-content: center;
+       .menuIdea-meta{
+            display: flex;
+            align-items: center;
+            gap: 10px;   
+            
+            .menuIdea-day{
+                align-content: center;
+                flex-shrink: 0;
+                flex-grow: 0;
+                width: 40px;
+            }
         }
-    }
+    }  
+}
+
+.menus{
+    .menus-line{
+        border-bottom: 1px solid var(--color-e8dfcd);
+
+       .menus-meta{
+            display: flex;
+            align-items: center;
+            gap: 10px;   
+            
+            .menus-day{
+                align-content: center;
+                flex-shrink: 0;
+                flex-grow: 1;
+            }
+
+            .menus-recipeName{
+                width: 70%;
+            }
+        }
+    }  
 }
